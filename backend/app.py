@@ -45,7 +45,7 @@ if ENABLE_SEMANTIC_SEARCH:
 
 # Model endpoints
 MODEL_ENDPOINTS = {
-    'LAWGPT-4': "https://consequential-wettable-danika.ngrok-free.dev/generate",
+    'LAWGPT-4': "https://real-llamas-sip.loca.lt/generate",
     'LAWGPT-3.5': "https://abhinav777-77-head.hf.space/generate_from_ids",
     'Legal-Pro': "https://consequential-wettable-danika.ngrok-free.dev/generate",
     'Contract-AI': "https://consequential-wettable-danika.ngrok-free.dev/generate",
@@ -355,9 +355,9 @@ def generate_bot_response(message, model='LAWGPT-4'):
             input_ids = encode_message_for_lawgpt(message)
             body = {"input_ids": input_ids, "max_length": 200}
         else:
-            body = {"query": message}
+            body = {"message": message}
 
-        response = requests.post(api_url, json=body, headers={"Content-Type": "application/json"}, timeout=300)
+        response = requests.post(api_url, json=body, headers={"Content-Type": "application/json","ngrok-skip-browser-warning": "true"}, timeout=300)
         print(f"📡 Response: {response.status_code}")
         if not response.ok:
             raise Exception(f"Server error: {response.status_code} - {response.text}")
@@ -603,3 +603,7 @@ if __name__ == "__main__":
     print(f"🔍 Semantic Search: {'Enabled' if ENABLE_SEMANTIC_SEARCH and semantic_engine else 'Disabled'}")
     print(f"📎 File Upload: Enabled (PDF, DOCX, TXT)")
     app.run(host="0.0.0.0", port=port, debug=True, threaded=True)
+
+
+
+
